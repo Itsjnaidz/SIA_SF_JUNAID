@@ -1,36 +1,36 @@
-// Note: When you deploy to Render, change this to your Render URL!
 const API_URL = "https://junaid-sia-lab2.onrender.com"; 
 
-async function fetchWeapons() {
-    const response = await fetch(`${API_URL}/weapons`);
+async function fetchHeroes() {
+    const response = await fetch(`${API_URL}/heroes`);
     const data = await response.json();
     displayData(data);
 }
 
-async function searchWeapons() {
+async function searchHeroes() {
     const query = document.getElementById('searchInput').value;
     const response = await fetch(`${API_URL}/search?name=${query}`);
     const data = await response.json();
     displayData(data);
 }
 
-async function fetchTopDamage() {
-    const response = await fetch(`${API_URL}/top-damage`);
+async function fetchHardest() {
+    const response = await fetch(`${API_URL}/hardest-heroes`);
     const data = await response.json();
     displayData(data);
 }
 
-function displayData(weapons) {
-    const container = document.getElementById('weapon-list');
-    container.innerHTML = weapons.map(w => `
+function displayData(heroes) {
+    const container = document.getElementById('hero-list');
+    container.innerHTML = heroes.map(h => `
         <div class="card">
-            <h3>${w.name}</h3>
-            <p><strong>Type:</strong> ${w.type}</p>
-            <p><strong>Damage:</strong> ${w.damage}</p>
-            <p><strong>Ammo:</strong> ${w.ammo}</p>
+            <h3>${h.name}</h3>
+            <p><strong>Role:</strong> ${h.role}</p>
+            <p><strong>Specialty:</strong> ${h.specialty}</p>
+            <p><strong>Core Item:</strong> <span style="color: #f39c12;">${h.item}</span></p>
+            <p><strong>Difficulty:</strong> ${h.difficulty}/10</p>
         </div>
     `).join('');
 }
 
 // Initial Load
-fetchWeapons();
+fetchHeroes();

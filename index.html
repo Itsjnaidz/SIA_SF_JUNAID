@@ -2,28 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PUBG Armory - System Integration</title>
+    <title>MLBB Hero Archive</title>
     <style>
-        body { font-family: sans-serif; background: #1a1a1a; color: white; padding: 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
-        .card { background: #333; padding: 15px; border-radius: 8px; border-left: 5px solid #f39c12; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0a0e14; color: #e0e0e0; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .card { 
+            background: #1c242d; 
+            padding: 15px; 
+            border-radius: 12px; 
+            border-bottom: 4px solid #4468f2; /* Blue theme for MLBB */
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
         .controls { margin-bottom: 30px; }
-        input, button { padding: 10px; border-radius: 5px; border: none; }
-        button { background: #f39c12; cursor: pointer; font-weight: bold; }
+        input, button { padding: 12px; border-radius: 8px; border: none; outline: none; }
+        input { background: #1c242d; color: white; width: 250px; }
+        button { background: #4468f2; color: white; cursor: pointer; font-weight: bold; margin-left: 5px; }
+        button:hover { background: #3451c7; }
+        h1 { color: #f39c12; text-shadow: 2px 2px 4px #000; }
     </style>
 </head>
 <body>
-    <h1>PUBG Weapon Database</h1>
+    <h1>Mobile Legends Hero Database</h1>
     
     <div class="controls">
-        <input type="text" id="searchInput" placeholder="Search weapon name...">
-        <button onclick="searchWeapons()">Search</button>
-        <button onclick="fetchWeapons()">View All</button>
-        <button onclick="fetchTopDamage()">Top Damage</button>
+        <input type="text" id="searchInput" placeholder="Enter Hero Name...">
+        <button onclick="searchHeroes()">Search Hero</button>
+        <button onclick="fetchHeroes()">All Heroes</button>
+        <button onclick="fetchHardest()">Hardest to Master</button>
     </div>
 
-    <div id="weapon-list" class="grid">
-        </div>
+    <div id="hero-list" class="grid"></div>
 
     <script src="app.js"></script>
 </body>
